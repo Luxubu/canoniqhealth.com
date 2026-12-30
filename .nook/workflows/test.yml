@@ -27,6 +27,6 @@ jobs:
       - name: Check the built site
         run: |
           test -s dist/index.html
-          grep -qx about.canoniqhealth.com dist/CNAME
+          grep -qx canoniqhealth.com dist/CNAME
           test -s dist/robots.txt
           ls -R dist
