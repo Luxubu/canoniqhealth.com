@@ -23,10 +23,10 @@ jobs:
       - name: Build
         run: npm run build
 
-      # without CNAME, Pages would stop answering at canoniq.dev
+      # the domain Pages answers at is set in the GitHub repository; CNAME records which one it should be
       - name: Check the built site
         run: |
           test -s dist/index.html
-          grep -qx canoniq.dev dist/CNAME
+          grep -qx about.canoniqhealth.com dist/CNAME
           test -s dist/robots.txt
           ls -R dist
