@@ -13,6 +13,7 @@ import dataQuality from '../assets/canoniq-health/data-quality.png';
 import problems from '../assets/canoniq-health/problems.png';
 
 const demoMail = 'mailto:hello@canoniqhealth.com?subject=Canoniq%20Health%20demo';
+const securityMail = 'mailto:hello@canoniqhealth.com?subject=Canoniq%20Health%20security';
 
 const legend = [
   { color: 'bg-slate-400', name: 'Gray', meaning: 'the first record we received for this member' },
@@ -40,30 +41,74 @@ const careful = [
   },
 ];
 
-const controls = [
+const security = [
   {
-    title: 'SSNs are never shown',
-    description: 'The database keeps only a salted hash. Screens say "On file" and nothing more.',
+    group: 'Who gets in',
+    items: [
+      {
+        title: 'A code as well as a password',
+        description: 'Admins and data stewards who sign in with a password also type a code from their phone, so a stolen password alone is not enough.',
+      },
+      {
+        title: 'Your own accounts',
+        description: 'Single sign-on works with OpenID Connect providers, so your staff can use the account they have.',
+      },
+      {
+        title: 'Signed out when idle',
+        description: 'After 15 minutes of no activity, the person is signed out and the records leave the screen. You can change the time.',
+      },
+    ],
   },
   {
-    title: 'Access by role',
-    description: 'Viewers read, stewards decide, admins manage. Viewers see only the last four characters of a Medicare number.',
+    group: 'What they can do',
+    items: [
+      {
+        title: 'Access by role',
+        description: 'Viewers read, stewards decide, admins manage. Viewers see only the last four characters of a Medicare number, and cannot download the full list of people.',
+      },
+      {
+        title: 'Rule changes need two people',
+        description: 'An admin proposes a change and a data steward approves it, after seeing what it would do to your records.',
+      },
+      {
+        title: 'Keys with one job',
+        description: 'A key for another system can load records or read them, not both. It has an end date, a year away at most.',
+      },
+    ],
   },
   {
-    title: 'An audit you can only add to',
-    description: 'Each signed-in request is recorded with who made it, from where and when. The database refuses edits to that log.',
+    group: 'What is kept, and watched',
+    items: [
+      {
+        title: 'SSNs stay hidden',
+        description: 'A person\'s SSN is kept only as a salted hash. Screens say "On file" and nothing more.',
+      },
+      {
+        title: 'An audit you can only add to',
+        description: 'Each signed-in request is recorded with who made it, from where and when. The database refuses edits to that log.',
+      },
+      {
+        title: 'Alerts for unusual activity',
+        description: 'Admins see a notice on their dashboard when someone opens many people in an hour, or downloads the full list.',
+      },
+    ],
   },
   {
-    title: 'Rule changes need two people',
-    description: 'An admin proposes a change and a data steward approves it, after seeing what it would do to your records.',
-  },
-  {
-    title: 'Sign in with your own accounts',
-    description: 'Single sign-on works with OpenID Connect providers. Other systems connect with API keys.',
-  },
-  {
-    title: 'Runs where you choose',
-    description: 'One Docker image and a PostgreSQL database, on your own servers or in your cloud.',
+    group: 'Where it runs',
+    items: [
+      {
+        title: 'Your servers, or the cloud',
+        description: 'One command installs it on your own Linux server. It can run in the cloud too.',
+      },
+      {
+        title: 'Encrypted connections',
+        description: 'On your own server, setup turns on HTTPS with your certificate or a new one. Other computers cannot reach the database.',
+      },
+      {
+        title: 'Encrypted backups every night',
+        description: 'Setup on your own server turns these on too. You keep the key that opens them, away from that server.',
+      },
+    ],
   },
 ];
 
@@ -258,17 +303,34 @@ const steps = [
       </div>
     </section>
 
-    <section id="controls" class="scroll-mt-20 py-20 md:py-24">
+    <section id="security" class="scroll-mt-20 py-20 md:py-24">
       <div class="mx-auto max-w-6xl px-6">
-        <h2 class="max-w-3xl text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">Built for sensitive data</h2>
-        <dl class="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-          {controls.map((item) => (
-            <div>
-              <dt class="text-lg font-semibold text-heading">{item.title}</dt>
-              <dd class="mt-2 leading-relaxed text-muted">{item.description}</dd>
+        <div class="max-w-3xl">
+          <h2 class="text-3xl font-semibold tracking-tight text-balance text-heading md:text-4xl">Built for sensitive data</h2>
+          <p class="mt-5 text-lg leading-relaxed text-body">
+            Member records are private health information. These protections are part of the product, not extras.
+          </p>
+        </div>
+        <div class="mt-12 space-y-12">
+          {security.map(({ group, items }) => (
+            <div class="grid gap-x-12 gap-y-6 border-t border-line-strong pt-6 lg:grid-cols-[11rem_1fr]">
+              <h3 class="font-semibold text-accent">{group}</h3>
+              <dl class="grid gap-x-10 gap-y-8 md:grid-cols-3">
+                {items.map((item) => (
+                  <div>
+                    <dt class="text-lg leading-snug font-semibold text-heading">{item.title}</dt>
+                    <dd class="mt-2 leading-relaxed text-muted">{item.description}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           ))}
-        </dl>
+        </div>
+        <p class="mt-12 max-w-3xl leading-relaxed text-body">
+          HIPAA compliance depends on how software is run as well as on what it does.
+          <a href={securityMail} class="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong">Ask us a security question</a>,
+          and we'll tell you what the product covers and what stays with you.
+        </p>
       </div>
     </section>
 
